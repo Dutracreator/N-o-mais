@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf3ef">
+<title>Não+ | Escuta e proteção na escola</title>
+<style>
+:root{
+  --green:#315d50;--green2:#477766;--mint:#e8f1eb;--cream:#f7f6f0;
+  --paper:#fffefa;--ink:#26352f;--muted:#68766f;--line:#dce5de;
+  --gold:#c69a52;--softgold:#f6efdf;--blue:#eaf1f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+.topbar{background:var(--green);color:#fff}
+.top-inner{max-width:1120px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identity{display:flex;align-items:center;gap:12px}
+.seal{width:43px;height:43px;border:1px solid #b9d0c4;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.brand small{display:block;font-size:10px;font-weight:400;letter-spacing:1.1px;text-transform:uppercase;color:#d9e7de}
+.top-note{font-size:12px;color:#e3eee7}
+.navline{background:#fffefa;border-bottom:1px solid var(--line)}
+.navline-inner{max-width:1120px;margin:auto;padding:10px 24px;display:flex;gap:24px;flex-wrap:wrap}
+.navline a{text-decoration:none;color:#52645b;font-size:13px;font-weight:700}
+.navline a:hover{color:var(--green);text-decoration:underline}
+.hero{background:linear-gradient(110deg,#e9f1eb 0%,#f6f4e9 100%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1120px;margin:auto;padding:48px 24px 43px;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center}
+.kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--green2)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.7px;margin:12px 0 16px;color:#29483d;max-width:680px}
+.hero p{max-width:650px;color:#52645b;margin:0 0 22px}
+.primary{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:var(--green);color:#fff;padding:13px 20px;font-weight:700;text-decoration:none;cursor:pointer;transition:.18s}
+.primary:hover{background:#24483c;transform:translateY(-1px)}
+.hero-card{background:rgba(255,254,250,.85);border:1px solid #d8e4da;border-radius:13px;padding:21px;box-shadow:0 8px 25px #314d3c0b}
+.hero-card .icon{font-size:25px;color:var(--green)}
+.hero-card strong{display:block;margin:8px 0 4px;color:#315548}
+.hero-card p{font-size:13px;margin:0;color:var(--muted)}
+main{max-width:1120px;margin:auto;padding:35px 24px 55px}
+.section-head{margin-bottom:18px}
+.section-head h2{font-size:25px;letter-spacing:-.5px;color:#29483d;margin:0 0 5px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.type{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:17px;min-height:132px}
+.type-icon{width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.type h3{font-size:15px;margin:0 0 4px;color:#344b40}
+.type p{font-size:12px;color:var(--muted);margin:0}
+.form-area{margin-top:42px;display:grid;grid-template-columns:.72fr 1.28fr;gap:22px;align-items:start}
+.side-info{background:#315d50;color:#fff;border-radius:12px;padding:23px}
+.side-info h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.side-info p{font-size:13px;color:#e1ebe5}
+.side-info ul{padding-left:18px;color:#e1ebe5;font-size:13px}
+.side-info li{margin:8px 0}
+.confidential{border-top:1px solid #6c8c7e;margin-top:18px;padding-top:15px;font-size:12px;color:#e7efe9}
+form{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
+.form-title{margin:0 0 4px;font-size:22px;color:#29483d}
+.form-sub{margin:0 0 21px;color:var(--muted);font-size:13px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#344b40}
+input[type=text],select,textarea{width:100%;padding:12px;border:1px solid #ccd9cf;border-radius:7px;background:#fff;color:#26352f;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #4777661b}
+textarea{min-height:125px;resize:vertical}
+.help{font-size:11px;color:#77837c;margin-top:5px}
+.upload-box{border:1.5px dashed #aabeb0;background:#f5f8f4;border-radius:9px;padding:17px}
+.upload-box p{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.file-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #b8cabe;background:#fff;color:var(--green);padding:9px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.file-label:hover{background:var(--mint)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file-list{margin-top:12px;display:grid;gap:7px}
+.file-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 10px;border-radius:7px;font-size:12px}
+.file-item span{overflow-wrap:anywhere}
+.remove{border:0;background:#f5e9e6;color:#8b4036;border-radius:5px;padding:5px 8px;cursor:pointer;font-size:11px}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin:16px 0;font-size:12px;color:#56665d}
+.checkline input{margin-top:3px;accent-color:var(--green)}
+.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.secondary{border:1px solid #cbd8ce;background:#fff;color:#3c5c4d;border-radius:7px;padding:12px 16px;font-weight:700;cursor:pointer}
+.secondary:hover{background:var(--mint)}
+.result{display:none;margin-top:16px;padding:14px;background:#edf5ef;border:1px solid #cbded0;border-radius:8px;color:#315d50;font-size:13px}
+.result.show{display:block}
+.guidance{margin-top:24px;padding:18px 20px;background:var(--softgold);border:1px solid #e8dcc0;border-left:4px solid var(--gold);border-radius:8px}
+.guidance strong{display:block;color:#68512d;margin-bottom:4px}
+.guidance p{font-size:13px;color:#6e624c;margin:0}
+.steps{margin-top:40px}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.step{background:#fffefa;border:1px solid var(--line);border-radius:10px;padding:17px}
+.step b{color:var(--gold);font-size:12px;letter-spacing:.8px}
+.step h3{font-size:15px;margin:6px 0;color:#344b40}
+.step p{font-size:12px;color:var(--muted);margin:0}
+footer{background:#29483d;color:#e3ece6;padding:22px 24px;text-align:center;font-size:11px}
+footer p{margin:4px}
+@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-card{max-width:500px}.form-area{grid-template-columns:1fr}.types{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.top-inner{padding:12px 16px}.top-note{display:none}.navline-inner{padding:10px 16px;gap:15px}.hero-inner{padding:35px 18px}.hero-card{display:none}main{padding:29px 16px 42px}.types{grid-template-columns:1fr 1fr}.type{padding:13px;min-height:140px}form{padding:17px}.step-grid{grid-template-columns:1fr}.form-actions>*{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="identity">
+      <div class="seal">N+</div>
+      <div class="brand">Não+<small>Escuta • Respeito • Proteção</small></div>
+    </div>
+    <div class="top-note">Projeto demonstrativo de acolhimento escolar</div>
+  </div>
+</header>
+<div class="navline">
+  <nav class="navline-inner" aria-label="Navegação principal">
+    <a href="#inicio">Início</a><a href="#situacoes">Quando procurar ajuda</a><a href="#relato">Registrar relato</a><a href="#orientacoes">Orientações</a>
+  </nav>
+</div>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">Um ambiente escolar mais seguro começa com diálogo</div>
+      <h1>Você merece ser ouvido e respeitado.</h1>
+      <p>O Não+ é uma proposta de canal de escuta para comunicar situações que causam preocupação na escola. Seu relato pode ajudar adultos responsáveis a compreender o que está acontecendo e oferecer apoio.</p>
+      <a class="primary" href="#relato">Registrar um relato</a>
+    </div>
+    <aside class="hero-card">
+      <div class="icon">♡</div>
+      <strong>Você não está sozinho.</strong>
+      <p>Conversar com um adulto de confiança também é uma forma importante de pedir ajuda. Você pode procurar a orientação, a direção ou outro profissional responsável.</p>
+    </aside>
+  </div>
+</section>
+
+<main>
+  <section id="situacoes">
+    <div class="section-head">
+      <h2>Quando procurar ajuda?</h2>
+      <p>Você pode relatar situações que afetem sua segurança, seu respeito ou sua convivência na escola.</p>
+    </div>
+    <div class="types">
+      <article class="type"><div class="type-icon">♡</div><h3>Bullying</h3><p>Humilhações, intimidações ou perseguições repetidas.</p></article>
+      <article class="type"><div class="type-icon">!</div><h3>Ameaças</h3><p>Falas ou atitudes que façam alguém se sentir ameaçado.</p></article>
+      <article class="type"><div class="type-icon">◇</div><h3>Discriminação</h3><p>Preconceito, exclusão ou tratamento desrespeitoso.</p></article>
+      <article class="type"><div class="type-icon">＋</div><h3>Outras situações</h3><p>Conflitos, danos ou outros fatos que precisem de atenção.</p></article>
+    </div>
+  </section>
+
+  <section class="form-area" id="relato">
+    <aside class="side-info">
+      <div class="kicker" style="color:#d8e8dc">Canal de escuta</div>
+      <h2>Conte o que está acontecendo.</h2>
+      <p>Preencha somente o que souber e se sentir confortável em compartilhar. Não precisa investigar por conta própria nem confrontar ninguém.</p>
+      <ul>
+        <li>Descreva os fatos com suas palavras.</li>
+        <li>Informe quando e onde aconteceu, se souber.</li>
+        <li>Anexos são opcionais; não coloque ninguém em risco para conseguir provas.</li>
+      </ul>
+      <div class="confidential">🔒 <strong>Privacidade e cuidado</strong><br>Em uma implantação real, o acesso aos relatos e anexos deve ser limitado a profissionais autorizados, com regras claras de proteção de dados.</div>
+    </aside>
+
+    <form id="reportForm">
+      <h2 class="form-title">Registrar um relato</h2>
+      <p class="form-sub">Os campos abaixo fazem parte de uma demonstração visual.</p>
+
+      <div class="field">
+        <label for="tipo">Sobre o que é o relato?</label>
+        <select id="tipo" required>
+          <option value="">Selecione uma categoria</option>
+          <option>Bullying</option><option>Ameaça</option><option>Discriminação</option>
+          <option>Agressão ou conflito</option><option>Vandalismo ou dano</option><option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="local">Onde aconteceu? <span style="font-weight:400;color:#78847d">(se souber)</span></label>
+        <input id="local" type="text" placeholder="Ex.: pátio, sala, corredor..." required>
+      </div>
+      <div class="field">
+        <label for="quando">Quando aconteceu? <span style="font-weight:400;color:#78847d">(opcional)</span></label>
+        <input id="quando" type="text" placeholder="Ex.: durante o intervalo, na semana passada...">
+      </div>
+      <div class="field">
+        <label for="relatoTexto">O que aconteceu?</label>
+        <textarea id="relatoTexto" placeholder="Conte o que você presenciou ou o que aconteceu com você. Evite incluir dados pessoais desnecessários." required></textarea>
+        <div class="help">Escreva apenas o que você sabe. Não é necessário usar nomes completos.</div>
+      </div>
+
+      <div class="field">
+        <label>Anexar foto, vídeo ou áudio (opcional)</label>
+        <div class="upload-box">
+          <strong style="font-size:13px;color:#3d594a">Adicionar arquivos ao relato</strong>
+          <p>Formatos aceitos: imagens, vídeos e áudios. Selecione somente arquivos relevantes e que você tenha autorização para compartilhar.</p>
+          <label class="file-label" for="anexos">＋ Escolher arquivos</label>
+          <input id="anexos" type="file" accept="image/*,video/*,audio/*" multiple>
+          <div class="file-list" id="fileList" aria-live="polite"></div>
+          <div class="help">Demonstração local: os arquivos aparecem na lista, mas não são enviados para nenhum servidor.</div>
+        </div>
+      </div>
+
+      <label class="checkline"><input type="checkbox" id="anonimo" checked><span>Quero manter meu relato sem identificação nesta demonstração.</span></label>
+      <label class="checkline"><input type="checkbox" id="confirmo" required><span>Confirmo que estou enviando este relato de boa-fé e entendo que este site é apenas um protótipo, sem envio real.</span></label>
+
+      <div class="form-actions">
+        <button class="primary" type="submit">Visualizar relato</button>
+        <button class="secondary" type="reset" id="limpar">Limpar formulário</button>
+      </div>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="steps" id="orientacoes">
+    <div class="section-head">
+      <h2>Como funciona o acompanhamento?</h2>
+      <p>O Não+ propõe um acompanhamento de até três semanas como referência de organização. O prazo pode mudar conforme a gravidade, a urgência e os procedimentos oficiais.</p>
+    </div>
+    <div class="step-grid">
+      <article class="step">
+        <b>1ª SEMANA — ACOLHIMENTO</b>
+        <h3>Análise e proteção</h3>
+        <p>A equipe responsável acolhe o relato, avalia riscos e registra os encaminhamentos. O Conselho Tutelar poderá ser comunicado quando a situação envolver ameaça ou violação de direitos de crianças e adolescentes, conforme a avaliação e os deveres legais.</p>
+      </article>
+      <article class="step">
+        <b>2ª SEMANA — MEDIDAS</b>
+        <h3>Providências adequadas</h3>
+        <p>A escola avalia medidas educativas, disciplinares e de proteção, ouvindo os envolvidos e seguindo seu regimento e a legislação. Advertência, suspensão ou outras medidas não são automáticas; expulsão exige análise rigorosa e respeito aos direitos do estudante.</p>
+      </article>
+      <article class="step">
+        <b>3ª SEMANA — ACOMPANHAMENTO</b>
+        <h3>Retorno e encaminhamentos</h3>
+        <p>A equipe verifica se a situação foi controlada e define os próximos passos. Se houver indício de ato infracional ou crime, o caso poderá ser encaminhado às autoridades competentes. A escola não cria “ficha criminal”; qualquer consequência legal depende dos órgãos competentes e do devido processo.</p>
+      </article>
+    </div>
+    <div class="guidance" style="margin-top:15px">
+      <strong>Importante: segurança vem antes do prazo.</strong>
+      <p>Casos urgentes devem ser encaminhados imediatamente, sem esperar a semana seguinte. O Conselho Tutelar não é uma etapa automática de toda denúncia, e uma denúncia não significa punição antecipada. A apuração deve ser imparcial, preservar a privacidade e garantir os direitos de todos os estudantes.</p>
+    </div>
+  </section>
+
+  <aside class="guidance">
+    <strong>Precisa de ajuda imediatamente?</strong>
+    <p>Se você ou outra pessoa estiver em perigo agora, procure um adulto de confiança, a direção da escola ou os serviços de emergência. Não espere por um formulário online. Não tente conseguir fotos, vídeos ou áudios se isso puder colocar alguém em risco.</p>
+  </aside>
+</main>
+
+<footer>
+  <p><strong>Não+ — Escuta, respeito e proteção.</strong></p>
+  <p>Projeto demonstrativo. Não é um canal oficial da escola, do Conselho Tutelar ou de qualquer órgão público.</p>
+</footer>
+
+<script>
+const input = document.getElementById('anexos');
+const fileList = document.getElementById('fileList');
+const form = document.getElementById('reportForm');
+const result = document.getElementById('result');
+let selectedFiles = [];
+
+function renderFiles() {
+  fileList.innerHTML = '';
+  selectedFiles.forEach((file, index) => {
+    const row = document.createElement('div');
+    row.className = 'file-item';
+    const name = document.createElement('span');
+    const kind = file.type.startsWith('image/') ? 'Imagem' : file.type.startsWith('video/') ? 'Vídeo' : file.type.startsWith('audio/') ? 'Áudio' : 'Arquivo';
+    name.textContent = kind + ': ' + file.name + ' (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove';
+    remove.textContent = 'Remover';
+    remove.setAttribute('aria-label', 'Remover ' + file.name);
+    remove.addEventListener('click', () => {
+      selectedFiles.splice(index, 1);
+      renderFiles();
+    });
+    row.append(name, remove);
+    fileList.appendChild(row);
+  });
+}
+input.addEventListener('change', () => {
+  const additions = Array.from(input.files || []);
+  additions.forEach(file => {
+    if (file.type.startsWith('image/') || file.type.startsWith('video/') || file.type.startsWith('audio/')) {
+      if (!selectedFiles.some(existing => existing.name === file.name && existing.size === file.size)) selectedFiles.push(file);
+    }
+  });
+  renderFiles();
+  input.value = '';
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const category = document.getElementById('tipo').value;
+  const place = document.getElementById('local').value.trim();
+  const date = document.getElementById('quando').value.trim();
+  const description = document.getElementById('relatoTexto').value.trim();
+  const anonymous = document.getElementById('anonimo').checked;
+  result.textContent = 'Prévia do relato criada. Categoria: ' + category +
+    '. Local: ' + place + '. Quando: ' + (date || 'não informado') +
+    '. Anônimo: ' + (anonymous ? 'sim' : 'não') +
+    '. Anexos selecionados: ' + selectedFiles.length +
+    '. Nenhum dado ou arquivo foi enviado ou salvo.';
+  result.classList.add('show');
+});
+document.getElementById('limpar').addEventListener('click', () => {
+  selectedFiles = [];
+  renderFiles();
+  result.classList.remove('show');
+  result.textContent = '';
+});
+</script>
+</body>
+</html>
